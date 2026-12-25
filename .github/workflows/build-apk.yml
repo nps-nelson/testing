@@ -15,7 +15,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -30,8 +30,14 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@a8c2f1f516d203923cc8185dcdfd7387ccfb3a62 # v3.2.0
 
-      - name: Run Gradle Build
-        uses: eskatos/gradle-command-action@v3
+      - name: Accept Android SDK licenses
+        run: |
+          yes | sdkmanager --licenses || true
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@94baf225fe0a508e581a56446794330e22c4b5a2 # v4.1.0
         with:
           gradle-version: '8.0'
-          arguments: assembleDebug
+
+      - name: Build Debug APK
+        run: gradle assembleDebug
