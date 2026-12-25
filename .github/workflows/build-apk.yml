@@ -34,13 +34,8 @@ jobs:
         run: |
           yes | sdkmanager --licenses || true
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@94baf225fe0a508e581a56446794330e22c4b5a2 # v4.1.0
+      - name: Build Debug APK with Gradle
+        uses: eskatos/gradle-command-action@v3
         with:
           gradle-version: '8.0'
-
-      - name: Generate Gradle Wrapper
-        run: gradle wrapper --gradle-version 8.0
-
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug
+          arguments: assembleDebug
