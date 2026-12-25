@@ -34,10 +34,12 @@ jobs:
         run: |
           yes | sdkmanager --licenses || true
 
-      - name: Setup Gradle 8.0
-        uses: gradle/actions/setup-gradle@94baf225fe0a508e581a5344681542692ab44b69 # v4.4.1
-        with:
-          gradle-version: '8.0'
+      - name: Install and Configure Gradle 8.0
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.0-bin.zip
+          unzip -q gradle-8.0-bin.zip
+          echo "$PWD/gradle-8.0/bin" >> $GITHUB_PATH
+          gradle --version
 
       - name: Build Debug APK with Gradle
         run: gradle assembleDebug
