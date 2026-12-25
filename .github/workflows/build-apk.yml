@@ -1,4 +1,4 @@
-name: Build Android APK (Intentional Failure)
+name: Build Android APK (Success)
 
 on:
   push:
